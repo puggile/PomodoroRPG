@@ -81,7 +81,7 @@ export default function App() {
             timerRef.current = setInterval(() => {
                 setTimeLeft((prev) => prev - 1);
             }, 1000);
-        } else if (timeLeft === 0) {
+        } else if (timeLeft === 0 && isActive) {
             handleComplete();
         }
         return () => clearInterval(timerRef.current);
@@ -89,7 +89,12 @@ export default function App() {
 
     // -- Handlers --
     const handleStartPause = () => {
-        setIsActive(!isActive);
+        if (timeLeft === 0) {
+            setTimeLeft(MODES[mode].time);
+            setIsActive(true);
+        } else {
+            setIsActive(!isActive);
+        }
     };
 
     const handleReset = () => {
